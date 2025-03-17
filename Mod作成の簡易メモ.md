@@ -64,8 +64,54 @@ RE Frameworkの「loose file loader」機能を使用し、特定パスのリソ
 ### ▼1: ree-pak-rs でそれっぽいファイルを探してExtract
 ree-pak-rs を使ってやりたいことに対する該当ファイルを探す。  
 こちらで見つけた解析情報は[このページ](https://github.com/yu-ituki/Mod_MHWs/wiki/%E8%A7%A3%E6%9E%90%E6%83%85%E5%A0%B1)に載せている。   
-今回のケースでは 
+Extract（展開、抽出）には下記手順を踏む。  
+1. ree-pak-rs.exe を開く
+![image](https://github.com/user-attachments/assets/ad68561f-3f0f-4b4b-8550-7da62980b0bc)
+
+2. ゲーム本体フォルダにあるpakファイルを一個ずつドラッグ
+![image](https://github.com/user-attachments/assets/1faea71c-3cbe-4d17-9742-5e460cbd89aa)
+
+3. 「File Name Table」 で「MHWs_STM_Release.list」 を選択
+![image](https://github.com/user-attachments/assets/300b7d02-463e-4d6f-ba2f-f2bbf2599977)
+
+4. 「Render Tree」を押す
+![image](https://github.com/user-attachments/assets/cf9f74db-68b8-4b9b-9752-11ef632448f0)
+
+5. 目的のデータが無ければ「Close」し、再度別のpakを展開
+![image](https://github.com/user-attachments/assets/16fad5ed-d816-431f-a162-13b49619861e)
+
+以降これの繰り返しとなる。めんどくさい＆勘だよりなところがあるのでもう少しいい方法が無いか模索中...    
+今回のケースではItemShopData.user.3 というデータが該当の物となる。  
   
+### ▼2: MHWS-Editor で.user.3ファイル等を編集＆セーブ
+MHWS-Editor を開き、.user.3ファイルをドラッグ＆ドロップする。  
+開くと環境によってはwin11でこういう「怖いの開くの駄目よウィンドウ」が出てくることが、無視して良い。  
+「詳細情報」を押すと実行できる。  
+![image](https://github.com/user-attachments/assets/5a7733b1-30b0-45cc-b1da-fd34379b6623)
+
+![image](https://github.com/user-attachments/assets/b51b2125-3047-4418-9f49-48ff5760a075)
+
+開くとこんな感じの古めかしいウィンドウが開く。  
+![image](https://github.com/user-attachments/assets/92205a02-cb7f-40ad-96f8-0c6cd929d8dd)
+
+右上のここで日本語に変えることができる。  
+![image](https://github.com/user-attachments/assets/83df3346-c4d1-4460-b410-a4c4773d3c90)
+![image](https://github.com/user-attachments/assets/f218a12a-c5bd-4e80-aa4f-597288f19663)
+  
+今回のケースのショップテーブルでは多分だが、  
+index値、商品ラインナップのID値、ストーリーがどこまで進んだら開放されるかフラグ、売れるか、などが設定できるっぽい。  
+カラム名でおおよそそんな感じやろなあという予測。  
+
+Ctrl + I で一行追加されるので、各カラムに任意の値を入れていく。  
+MHWS_EditorではIDやフラグなどはなんとドロップダウンメニューで選択できるようになっている。すごい。  
+![image](https://github.com/user-attachments/assets/06a75bd7-4080-493d-9945-e3afec51b964)
+
+カラム入力後は「OK Enter」を押して決定。  
+その後は Ctrl + S か、ウィンドウ上部の「Save(Ctrl+S)」ボタンを押すことで編集が反映できる。  
+
+### ▼3: Modに必要なファイル群を用意して再pak
+
+
 
 ### ▼4: Modの基本情報をpakと同一フォルダに用意し、zip化
 基本的なModのフォルダ構成は下記の形になっている。と思う。  
