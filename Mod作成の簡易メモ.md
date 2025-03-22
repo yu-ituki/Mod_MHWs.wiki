@@ -58,7 +58,7 @@ RE Frameworkの「loose file loader」機能を使用し、特定パスのリソ
 1. ree-pak-rs でそれっぽいファイルを探してExtract  
 2. MHWS-Editor で.user.3ファイル等を編集＆セーブ
 3. Modに必要なファイル群を用意して再pak
-4. Modの基本情報をpakと同一フォルダに用意し、zip化
+4. (Vortexに放り込む場合は)Modの基本情報をpakと同一フォルダに用意し、zip化
 5. Fluffy or Voltexにドラッグ
   
 ### ▼1: ree-pak-rs でそれっぽいファイルを探してExtract
@@ -68,20 +68,23 @@ Extract（展開、抽出）には下記手順を踏む。
 1. ree-pak-rs.exe を開く
 ![image](https://github.com/user-attachments/assets/ad68561f-3f0f-4b4b-8550-7da62980b0bc)
 
-2. ゲーム本体フォルダにあるpakファイルを一個ずつドラッグ
-![image](https://github.com/user-attachments/assets/1faea71c-3cbe-4d17-9742-5e460cbd89aa)
+2. ゲーム本体フォルダにあるpakファイルを全部選択して一括ドラッグ  
+![image](https://github.com/user-attachments/assets/0bebda7f-480d-470f-a26f-4012881e7459)  
 
-3. 「File Name Table」 で「MHWs_STM_Release.list」 を選択
-![image](https://github.com/user-attachments/assets/300b7d02-463e-4d6f-ba2f-f2bbf2599977)
+3. 「File Name Table」 で「MHWs_STM_Release.list」 を選択  
+![image](https://github.com/user-attachments/assets/300b7d02-463e-4d6f-ba2f-f2bbf2599977)  
 
 4. 「Render Tree」を押す
 ![image](https://github.com/user-attachments/assets/cf9f74db-68b8-4b9b-9752-11ef632448f0)
 
-5. 目的のデータが無ければ「Close」し、再度別のpakを展開
-![image](https://github.com/user-attachments/assets/16fad5ed-d816-431f-a162-13b49619861e)
+5. 目的のデータを探す
+![image](https://github.com/user-attachments/assets/95f30de1-d555-4878-9d7a-a8a507a19f21)
 
-以降これの繰り返しとなる。めんどくさい＆勘だよりなところがあるのでもう少しいい方法が無いか模索中...    
-今回のケースではItemShopData.user.3 というデータが該当の物となる。  
+基本的にはこれでデータを探せる。  
+pakデータは全部一気に放り込んでRenderTreeしてもそこまで待たされないので、適当に全部放り込んで探すのが楽でおすすめ。  
+今回のケースではnatives/GameDesign/Facility/ItemShopData.user.3 というデータが該当の物となる。  
+ちなみにデータがどこにあるかはファイル名と勘とコミュニティ情報だよりになる。  
+ただ流石というべきか非常に分かりやすく整理されたデータ構成なため、そこまで迷うことは無いと思われる。  
   
 ### ▼2: MHWS-Editor で.user.3ファイル等を編集＆セーブ
 MHWS-Editor を開き、.user.3ファイルをドラッグ＆ドロップする。  
@@ -110,16 +113,32 @@ MHWS_EditorではIDやフラグなどはなんとドロップダウンメニュ�
 その後は Ctrl + S か、ウィンドウ上部の「Save(Ctrl+S)」ボタンを押すことで編集が反映できる。  
 
 ### ▼3: Modに必要なファイル群を用意して再pak
+1でExtractしたファイルをフォルダ構成ごと使用する。  
+Extractしたフォルダのトップディレクトリと同列のパスに、下記を配置する。  
+* 3-1. MANIFEST.TXTファイル  
+* 3-2. modinfo.ini  
+* 3-3. Fluffy上のサムネ画像
+![image](https://github.com/user-attachments/assets/cf561677-125a-408f-8dc8-8c913f1a359f)  
+  
+その後、REtoolのCreate-PAK-2024.bat にフォルダごと放り込むとpakが生成される。  
+（フォルダごとバッチファイルにドラッグでpakが出力される。簡単）  
+![image](https://github.com/user-attachments/assets/3eee3840-97ef-45c6-ac05-294f66a2438e)
 
+以下各ファイルの説明となる。  
+  
+#### ◯3-1. MANIFEST.TXT
+まず__MANIFESTフォルダを作り、その中にMANIFEST.TXTのみを配置する。  
+![image](https://github.com/user-attachments/assets/72a94bbe-c513-4af9-a57f-ee117b16c423)  
+![image](https://github.com/user-attachments/assets/a1107709-2519-4254-9ffd-f53e0e4c72a7)  
+  
+MANIFEST.TXTファイルの中には「このMOD（pak）にはどんなファイルが含まれるか」の全パスが記載されている。  
+pakファイルはこれを元にパッキング、アンパッキングする、のだと思う。  
+下記は例として出しているMODのMANIFEST.TXTの中身である。  
+![image](https://github.com/user-attachments/assets/542dbe75-8c58-4a07-9a41-159f94173d4f)
 
-
-### ▼4: Modの基本情報をpakと同一フォルダに用意し、zip化
-基本的なModのフォルダ構成は下記の形になっている。と思う。  
-* modinfo.ini
-* Fluffy上のサムネ画像
-* Modのpakファイル
-![{EB91F421-BA97-4891-8795-E9936440E1CA}](https://github.com/user-attachments/assets/be842382-aab8-445e-94e7-9ba8b9e1c625)
-
+#### ◯3-2. modinfo.ini
+modinfo.iniという名前のファイルを用意し、MODの情報を記載する。  
+これはFluffy上やVoltexにて表示される各種情報である。  
 modinfo.ini は下記書式となる。  
 ```
 name=<Modの名前>
@@ -130,3 +149,43 @@ screenshot=<Fluffy上のサムネ画像ファイル名>
 NameAsBundle=<複数Mod種類がバンドルされている際の名前（後述）>
 ```
 
+題材の例では、下記のような形となる。  
+今回は複数Modがバンドルされているわけではないため、NameAsBundleは空となる。  
+![image](https://github.com/user-attachments/assets/946cee02-7501-4aa1-a444-5bf5b98be3b6)
+    
+以下、各項目の説明。  
+（name,version,description,authorは上記そのままなので説明は省略する）  
+  
+* screennshot
+同フォルダに添付している画像ファイル。  
+Fluffy上で表示されるサムネ画像となる。  
+あまり表示サイズに指定はない？（未確認）  
+とりあえず某Modでは1080x607のpngになっていた。  
+
+* NameAsBundle
+Fluffy上で複数の子Modを1Modにツリー上に並べ、選択できるようにするオプション。  
+例えばお金取得x倍のModがあったとして、バンドルではx3, x5, x10 というような選択をユーザーに促す際などで使用する。  
+  
+
+### ▼4: (Vortexに放り込む場合は)Modの基本情報をpakと同一フォルダに用意し、zip化
+pakファイルと同列フォルダに再度▼3のmodinfo.iniとサムネ画像を配置し、zip化する。  
+ちなみにほぼ未検証だがpakだけドラッグしても動くと思う。  
+ただその際は「アーカイブファイル（zipとか）じゃないけど大丈夫？」といった旨の警告ウィンドウが表示されるため注意。  
+![{EB91F421-BA97-4891-8795-E9936440E1CA}](https://github.com/user-attachments/assets/be842382-aab8-445e-94e7-9ba8b9e1c625)  
+  
+  
+### ▼5: Fluffy or Voltexにドラッグ  
+Vortexの場合はこのへんにzipやpakをドラッグする。  
+![image](https://github.com/user-attachments/assets/2560c4c7-3882-4928-aca7-77dcd101c9f4)  
+  
+すると項目が追加されるので、それを有効化する。    
+![image](https://github.com/user-attachments/assets/a539cbcd-f2dc-4120-9991-c462b0bdd16f)
+
+Vortexで有効化した後にFluffy上でも有効化する。  
+下記のトグルで右側が白になったら有効化された状態となる。  
+つまりVortexとFluffyの2つで二重に有効化する必要がある。馬鹿じゃないの。  
+![image](https://github.com/user-attachments/assets/d1828bcf-5a35-4ee9-bd63-4baf95b65516)
+
+なお、直Fluffyにドラッグしても良い。  
+nexus等にアップしたりnexus等を通したりせず、個人ないしは小規模で使用したり、開発中であればFluffy直ドラッグのほうが良い。  
+その場合はFluffy上で有効化するだけで使用できる。  
